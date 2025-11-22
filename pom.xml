@@ -8,7 +8,7 @@
     <groupId>com.game</groupId>
     <artifactId>mario-platformer</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>Super Adventure Hero</name>
+    <name>Pixel Heroes</name>
     <description>A Mario-like platformer game with JavaFX</description>
 
     <properties>
@@ -27,6 +27,11 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-media</artifactId>
             <version>${javafx.version}</version>
         </dependency>
     </dependencies>

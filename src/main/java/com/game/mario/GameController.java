@@ -47,6 +47,8 @@ public class GameController {
     private final double spawnX = 50;
     private final double spawnY = 500;
     private boolean damageLock = false;
+    private int coinsBankedThisRun = 0;
+    private final AudioManager audioManager = AudioManager.getInstance();
     
     public GameController(Stage stage, int width, int height, PlayerData playerData) {
         this.stage = stage;
@@ -67,6 +69,7 @@ public class GameController {
         player = createPlayer(spawnX, spawnY);
         currentLevel = new GameLevel(currentLevelNumber);
         currentStory = storyManager.getStoryForLevel(currentLevelNumber);
+        coinsBankedThisRun = 0;
         
         clouds = new ArrayList<>();
         particles = new ArrayList<>();
@@ -99,13 +102,17 @@ public class GameController {
         
         if (gameOver) return;
         
-        if (pressedKeys.contains(KeyCode.LEFT)) {
+        boolean moveLeft = pressedKeys.contains(KeyCode.LEFT) || pressedKeys.contains(KeyCode.A);
+        boolean moveRight = pressedKeys.contains(KeyCode.RIGHT) || pressedKeys.contains(KeyCode.D);
+        boolean jumpPressed = pressedKeys.contains(KeyCode.SPACE) || pressedKeys.contains(KeyCode.UP) || pressedKeys.contains(KeyCode.W);
+
+        if (moveLeft) {
             player.moveLeft();
         }
-        if (pressedKeys.contains(KeyCode.RIGHT)) {
+        if (moveRight) {
             player.moveRight();
         }
-        if (pressedKeys.contains(KeyCode.SPACE)) {
+        if (jumpPressed) {
             player.jump();
         }
         
@@ -130,6 +137,7 @@ public class GameController {
         }
         
         if (currentLevel.isLevelComplete(player)) {
+            audioManager.playEffect(AudioManager.SFX_LEVEL_CLEAR);
             hearts = MAX_HEARTS;
             if (currentLevelNumber < 10) {
                 nextLevel();
@@ -442,25 +450,37 @@ public class GameController {
     }
     
     private void renderGameOver() {
+        double width = canvas.getWidth();
+        double height = canvas.getHeight();
         gc.setFill(Color.rgb(20, 0, 0, 0.95));
-        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        gc.fillRect(0, 0, width, height);
         
         Font gameOverFont = GameFonts.bold(80);
-        VisualEffects.drawGlowText(gc, "GAME OVER", canvas.getWidth() / 2 - 280, canvas.getHeight() / 2 - 50, 
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.setTextBaseline(VPos.CENTER);
+        VisualEffects.drawGlowText(gc, "GAME OVER", width / 2 - 200, height / 2 - 90,
             gameOverFont, Color.rgb(255, 50, 50), Color.rgb(200, 0, 0, 0.8));
         
+        double panelWidth = 640;
+        double panelHeight = 120;
+        double panelX = (width - panelWidth) / 2;
+        double panelY = height / 2 - panelHeight / 2 + 40;
+        
         gc.setFill(Color.rgb(80, 20, 20, 0.8));
-        gc.fillRoundRect(canvas.getWidth() / 2 - 300, canvas.getHeight() / 2 + 20, 600, 100, 25, 25);
+        gc.fillRoundRect(panelX, panelY, panelWidth, panelHeight, 25, 25);
         
         gc.setStroke(Color.rgb(255, 100, 100));
         gc.setLineWidth(3);
-        gc.strokeRoundRect(canvas.getWidth() / 2 - 300, canvas.getHeight() / 2 + 20, 600, 100, 25, 25);
+        gc.strokeRoundRect(panelX, panelY, panelWidth, panelHeight, 25, 25);
         
         Font promptFont = GameFonts.bold(26);
         double pulse = Math.abs(Math.sin(time * 2));
-        VisualEffects.drawGlowText(gc, "Press ENTER or ESC to return to menu", 
-            canvas.getWidth() / 2 - 270, canvas.getHeight() / 2 + 85, 
+        VisualEffects.drawGlowText(gc, "Press ENTER or ESC to return to menu",
+            width / 2 - 230, panelY + panelHeight / 2,
             promptFont, Color.rgb(255, 200, 200), Color.rgb(255, 100, 100, pulse));
+        
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.setTextBaseline(VPos.BASELINE);
     }
 
     private void handlePlayerDamage(int damage) {
@@ -487,12 +507,12 @@ public class GameController {
         if (gameOver) return;
         gameOver = true;
         if (playerData != null) {
-            int coinsEarned = player.getCoins();
             System.out.println("=== GAME OVER ===");
-            playerData.addCoins(coinsEarned);
+            int banked = bankNewCoins("game over");
             playerData.incrementGamesPlayed();
-            playerData.updateHighScore(coinsEarned);
+            playerData.updateHighScore(player.getCoins());
             playerData.save();
+            System.out.println("Game over - banked " + banked + " new coins (total collected this run: " + player.getCoins() + ")");
         } else {
             System.err.println("ERROR: playerData is null at game over!");
         }
@@ -523,14 +543,14 @@ public class GameController {
     
     private void nextLevel() {
         if (playerData != null) {
-            int coinsEarned = player.getCoins();
-            playerData.addCoins(coinsEarned);
+            int coinsCollectedSoFar = player.getCoins();
+            int newlyBanked = bankNewCoins("level " + currentLevelNumber + " complete");
             playerData.save();
-            System.out.println("Level " + currentLevelNumber + " completed - Saved " + coinsEarned + " coins");
+            System.out.println("Level " + currentLevelNumber + " completed - banked " + newlyBanked + " new coins (run total: " + coinsCollectedSoFar + ")");
             
             DatabaseManager db = DatabaseManager.getInstance();
             if (playerData.getPlayerId() > 0) {
-                db.updateLevelProgress(playerData.getPlayerId(), currentLevelNumber, true, 0, 0, coinsEarned);
+                db.updateLevelProgress(playerData.getPlayerId(), currentLevelNumber, true, 0, 0, newlyBanked);
                 System.out.println("Level progress saved to database");
             }
         }
@@ -550,11 +570,12 @@ public class GameController {
         showingStory = false;
         
         if (playerData != null) {
-            int coinsEarned = player.getCoins();
-            playerData.addCoins(coinsEarned);
+            int coinsCollected = player.getCoins();
+            int banked = bankNewCoins("victory");
             playerData.incrementGamesPlayed();
-            playerData.updateHighScore(coinsEarned);
+            playerData.updateHighScore(coinsCollected);
             playerData.save();
+            System.out.println("Victory! Banked " + banked + " new coins (run total: " + coinsCollected + ")");
         }
         
         for (int i = 0; i < 100; i++) {
@@ -615,4 +636,19 @@ public class GameController {
         return root;
     }
 
+    private int bankNewCoins(String context) {
+        if (playerData == null || player == null) {
+            return 0;
+        }
+        int totalCollected = Math.max(0, player.getCoins());
+        int newCoins = Math.max(0, totalCollected - coinsBankedThisRun);
+        if (newCoins > 0) {
+            playerData.addCoins(newCoins);
+            coinsBankedThisRun += newCoins;
+            System.out.println("Banked " + newCoins + " coins during " + context + " (total run coins: " + totalCollected + ")");
+        } else {
+            System.out.println("No new coins to bank during " + context + " (already banked: " + coinsBankedThisRun + ", collected: " + totalCollected + ")");
+        }
+        return newCoins;
+    }
 }

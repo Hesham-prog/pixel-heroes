@@ -1,6 +1,6 @@
 @echo off
 echo ===================================
-echo Running Super Adventure Hero Game
+echo Running Pixel Heroes Game
 echo ===================================
 
 set JAVAFX_PATH=C:\javafx-sdk-21.0.9\lib
@@ -31,7 +31,7 @@ echo Starting game...
 echo Working Directory: %CD%
 echo.
 
-java --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics -cp "out;%MYSQL_JAR%" com.game.mario.Main
+java --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics,javafx.media -cp "out;%MYSQL_JAR%" com.game.mario.Main
 
 echo.
 echo Game closed.

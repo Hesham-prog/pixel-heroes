@@ -1,4 +1,4 @@
-# Super Adventure Hero - Platformer Game
+# Pixel Heroes - Platformer Game
 
 Game platformer 2D seperti Mario Bros yang dibuat dengan Java dan JavaFX.
 
@@ -73,20 +73,20 @@ java --module-path "C:\path\to\javafx-sdk\lib" --add-modules javafx.controls,jav
 \\\
 projekbusung/
 +-- src/
-¦   +-- main/
-¦       +-- java/
-¦       ¦   +-- com/
-¦       ¦       +-- game/
-¦       ¦           +-- mario/
-¦       ¦               +-- Main.java           (Entry point)
-¦       ¦               +-- MenuScreen.java     (Menu utama)
-¦       ¦               +-- GameController.java (Game loop)
-¦       ¦               +-- Player.java         (Karakter pemain)
-¦       ¦               +-- Enemy.java          (Musuh)
-¦       ¦               +-- Platform.java       (Platform & koin)
-¦       ¦               +-- GameLevel.java      (Level management)
-¦       ¦               +-- StoryManager.java   (Sistem cerita)
-¦       +-- resources/
+ï¿½   +-- main/
+ï¿½       +-- java/
+ï¿½       ï¿½   +-- com/
+ï¿½       ï¿½       +-- game/
+ï¿½       ï¿½           +-- mario/
+ï¿½       ï¿½               +-- Main.java           (Entry point)
+ï¿½       ï¿½               +-- MenuScreen.java     (Menu utama)
+ï¿½       ï¿½               +-- GameController.java (Game loop)
+ï¿½       ï¿½               +-- Player.java         (Karakter pemain)
+ï¿½       ï¿½               +-- Enemy.java          (Musuh)
+ï¿½       ï¿½               +-- Platform.java       (Platform & koin)
+ï¿½       ï¿½               +-- GameLevel.java      (Level management)
+ï¿½       ï¿½               +-- StoryManager.java   (Sistem cerita)
+ï¿½       +-- resources/
 +-- pom.xml
 +-- build.bat
 +-- README.md

@@ -28,6 +28,7 @@ public class Player extends GameObject implements Updatable {
     
     private final ImageManager imageManager;
     private final Image playerImage;
+    private final AudioManager audioManager = AudioManager.getInstance();
     private DamageListener damageListener;
 
     public interface DamageListener {
@@ -65,6 +66,7 @@ public class Player extends GameObject implements Updatable {
             velocityY = JUMP_STRENGTH;
             isJumping = true;
             onGround = false;
+            audioManager.playEffect(AudioManager.SFX_JUMP);
         }
     }
     
@@ -188,6 +190,7 @@ public class Player extends GameObject implements Updatable {
     
     public void collectCoin() {
         coins++;
+        audioManager.playEffect(AudioManager.SFX_COIN);
     }
 
     public void setCoins(int coins) {

@@ -14,6 +14,7 @@ public class GameLevel {
     private double bossGroundY = 620;
     private int pickupTimer = 0;
     private int pickupInterval = 180;
+    private final AudioManager audioManager = AudioManager.getInstance();
     
     public GameLevel(int levelNumber) {
         this.levelNumber = levelNumber;
@@ -123,109 +124,84 @@ public class GameLevel {
     }
     
     private void createLevel6() {
-        platforms.add(new Platform(0, 650, 100, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(160, 600, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(280, 550, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(180, 480, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(300, 420, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(450, 500, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(600, 440, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(750, 380, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(900, 450, 100, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1050, 550, 150, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(200, 550, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(320, 470, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(490, 450, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(790, 330, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(940, 400, 30, 30, Platform.PlatformType.COIN));
-        enemies.add(new Enemy(200, 555, 160, 280));
-        enemies.add(new Enemy(220, 435, 180, 300));
-        enemies.add(new Enemy(640, 395, 600, 750));
-        enemies.add(new Enemy(940, 405, 900, 1050));
-        enemies.add(new Enemy(1100, 505, 1050, 1150));
+        platforms.add(new Platform(0, 640, 400, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(450, 640, 350, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(820, 640, 380, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(300, 560, 160, 35, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(620, 540, 160, 35, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(930, 520, 160, 35, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(220, 600, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(520, 570, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(740, 600, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(960, 500, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(1080, 600, 30, 30, Platform.PlatformType.COIN));
+        enemies.add(new Enemy(180, 600, 120, 360));
+        enemies.add(new Enemy(520, 600, 480, 680));
+        enemies.add(new Enemy(900, 600, 860, 1040));
         finishLineX = 1150;
     }
     
     private void createLevel7() {
-        platforms.add(new Platform(0, 650, 90, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(140, 600, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(250, 540, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(360, 480, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(470, 540, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(580, 480, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(690, 420, 60, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(800, 480, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(920, 420, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1040, 500, 160, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(170, 550, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(390, 430, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(610, 430, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(830, 430, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(950, 370, 30, 30, Platform.PlatformType.COIN));
-        enemies.add(new Enemy(170, 555, 140, 250));
-        enemies.add(new Enemy(390, 435, 360, 470));
-        enemies.add(new Enemy(510, 495, 470, 580));
-        enemies.add(new Enemy(720, 375, 690, 800));
-        enemies.add(new Enemy(950, 375, 920, 1040));
-        enemies.add(new Enemy(1100, 455, 1040, 1150));
+        platforms.add(new Platform(0, 640, 320, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(360, 600, 180, 50, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(580, 640, 220, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(830, 620, 180, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(1030, 640, 170, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(250, 560, 150, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(520, 540, 140, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(760, 560, 140, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(980, 580, 120, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(200, 610, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(410, 580, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(660, 590, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(860, 580, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(1080, 600, 30, 30, Platform.PlatformType.COIN));
+        enemies.add(new Enemy(140, 600, 80, 260));
+        enemies.add(new Enemy(450, 600, 360, 520));
+        enemies.add(new Enemy(700, 600, 640, 820));
+        enemies.add(new Enemy(980, 600, 920, 1120));
         finishLineX = 1150;
     }
     
     private void createLevel8() {
-        platforms.add(new Platform(0, 650, 80, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(130, 590, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(230, 520, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(330, 450, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(240, 380, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(150, 310, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(250, 240, 55, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(400, 320, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(550, 400, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(700, 480, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(850, 400, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1000, 480, 80, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1120, 560, 80, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(160, 540, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(360, 400, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(270, 260, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(580, 350, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(880, 350, 30, 30, Platform.PlatformType.COIN));
-        enemies.add(new Enemy(160, 545, 130, 230));
-        enemies.add(new Enemy(260, 475, 230, 330));
-        enemies.add(new Enemy(270, 335, 240, 330));
-        enemies.add(new Enemy(440, 275, 400, 550));
-        enemies.add(new Enemy(730, 435, 700, 850));
-        enemies.add(new Enemy(1030, 435, 1000, 1120));
+        platforms.add(new Platform(0, 640, 260, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(300, 620, 220, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(560, 600, 200, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(780, 620, 220, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(1020, 640, 180, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(200, 560, 160, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(460, 540, 160, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(700, 560, 160, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(940, 580, 160, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(240, 600, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(520, 570, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(760, 580, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(1010, 600, 30, 30, Platform.PlatformType.COIN));
+        enemies.add(new Enemy(150, 600, 80, 280));
+        enemies.add(new Enemy(430, 600, 360, 520));
+        enemies.add(new Enemy(670, 600, 600, 760));
+        enemies.add(new Enemy(930, 600, 880, 1080));
         finishLineX = 1150;
     }
     
     private void createLevel9() {
-        platforms.add(new Platform(0, 650, 70, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(120, 580, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(220, 510, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(320, 440, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(420, 370, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(520, 300, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(420, 230, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(320, 300, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(220, 370, 50, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(620, 380, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(750, 450, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(880, 380, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1010, 450, 70, 40, Platform.PlatformType.FLOATING));
-        platforms.add(new Platform(1130, 530, 70, 50, Platform.PlatformType.GROUND));
-        platforms.add(new Platform(145, 530, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(345, 390, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(545, 250, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(645, 330, 30, 30, Platform.PlatformType.COIN));
-        platforms.add(new Platform(905, 330, 30, 30, Platform.PlatformType.COIN));
-        enemies.add(new Enemy(145, 535, 120, 220));
-        enemies.add(new Enemy(245, 465, 220, 320));
-        enemies.add(new Enemy(345, 395, 320, 420));
-        enemies.add(new Enemy(445, 325, 420, 520));
-        enemies.add(new Enemy(345, 255, 320, 420));
-        enemies.add(new Enemy(650, 335, 620, 750));
-        enemies.add(new Enemy(910, 335, 880, 1010));
+        platforms.add(new Platform(0, 640, 280, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(320, 620, 220, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(560, 600, 220, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(820, 620, 220, 55, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(1060, 640, 160, 60, Platform.PlatformType.GROUND));
+        platforms.add(new Platform(200, 580, 150, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(450, 560, 150, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(700, 580, 150, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(950, 600, 150, 30, Platform.PlatformType.FLOATING));
+        platforms.add(new Platform(250, 610, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(500, 590, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(750, 610, 30, 30, Platform.PlatformType.COIN));
+        platforms.add(new Platform(1000, 630, 30, 30, Platform.PlatformType.COIN));
+        enemies.add(new Enemy(170, 600, 100, 320));
+        enemies.add(new Enemy(430, 600, 360, 540));
+        enemies.add(new Enemy(690, 600, 620, 780));
+        enemies.add(new Enemy(940, 600, 880, 1100));
         finishLineX = 1150;
     }
     
@@ -272,6 +248,7 @@ public class GameLevel {
                 if (player.getVelocityY() > 0 && playerBottom - player.getVelocityY() <= enemyTop + 10) {
                     enemy.kill();
                     player.setVelocityY(-10);
+                    audioManager.playEffect(AudioManager.SFX_ENEMY_STOMP);
                 } else {
                     player.takeDamage(10);
                 }
@@ -407,6 +384,7 @@ public class GameLevel {
                 if (isColliding(weapon, boss)) {
                     boss.takeDamage(1);
                     weapon.deactivate();
+                    audioManager.playEffect(AudioManager.SFX_BOSS_HIT);
                     break;
                 }
             }

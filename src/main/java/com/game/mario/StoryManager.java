@@ -16,51 +16,51 @@ public class StoryManager {
     private void initializeStory() {
         story.add(new StorySegment(0, 
             "INTRO",
-            "Welcome, brave hero! The kingdom has been invaded by dark creatures.\nThe evil Shadow Lord has stolen the Crystal of Light!\nYou must journey through 10 dangerous lands across 2 realms to retrieve it.\nUse ARROW KEYS to move, SPACE to jump. Collect coins and defeat enemies!"));
+            "Greetings, Lumina Runner! The floating metropolis of Astra Nova is in peril.\nThe Shadow Lord shattered the Prism Core that powers both the Light and Shadow realms!\nSprint across 10 bioluminescent districts to recover every shard and reboot the sky bridges.\nUse ARROW KEYS or WASD to dash, SPACE/W to leap, harvest coins to fuel support drones, and purge corrupted sentries!"));
         
         story.add(new StorySegment(1,
-            "AREA 1 - LEVEL 1: Green Valley",
-            "Your journey begins in the peaceful Green Valley.\nBut danger lurks! Dark creatures have infested this once-safe land.\nDefeat them and move forward to save the kingdom!"));
+            "AREA 1 - LEVEL 1: Aurora Plaza",
+            "You land on the radiant plazas of the Light Realm.\nCrystal walkways pulse with energy while security drones flicker offline.\nStabilize the district and push toward the central transit line!"));
         
         story.add(new StorySegment(2,
-            "AREA 1 - LEVEL 2: Forest Path",
-            "You venture deeper into the enchanted forest.\nThe trees whisper warnings of greater dangers ahead.\nStay alert and collect as many coins as you can!"));
+            "AREA 1 - LEVEL 2: Prism Causeway",
+            "Holographic rails sweep above the clouds, guiding you through neon arches.\nShadow glitches try to corrupt each platform you step on.\nKeep your footing and overcharge the prisms with every coin you grab!"));
         
         story.add(new StorySegment(3,
-            "AREA 1 - LEVEL 3: River Crossing",
-            "A mighty river blocks your path!\nUse the floating platforms to cross safely.\nOne wrong move and you'll fall into the rushing waters below!"));
+            "AREA 1 - LEVEL 3: Lumen Aqueduct",
+            "The light canals roar beneath transparent bridges.\nMagnetic lifts surge in rhythmic waves—time your jumps or get launched into the mist!\nNeutralize the siphons before they drain the waterways completely."));
         
         story.add(new StorySegment(4,
-            "AREA 1 - LEVEL 4: Castle Walls",
-            "You've reached the ancient castle walls!\nScale these towering heights and defeat the guardians.\nThe Light Realm's exit is just beyond!"));
+            "AREA 1 - LEVEL 4: Radiant Bastion",
+            "You scale the shield towers that protect the Light Realm's heart.\nSentinel cannons fire corrupted energy bolts from every tier.\nReach the command deck and reroute power to the inter-realm portal!"));
         
         story.add(new StorySegment(5,
-            "AREA 1 - LEVEL 5 [BOSS]: Tower Summit",
-            "The final challenge of the Light Realm awaits!\nA colossal Tower Guardian blocks the portal.\nDefeat the boss to prove yourself worthy of entering the Shadow Realm!"));
+            "AREA 1 - LEVEL 5 [BOSS]: LuminCore Spire",
+            "At the peak, a colossal Prism Warden blocks the bridge to the Shadow Realm.\nIt bends lasers around the skyline and floods the arena with rotating light walls.\nBreak the warden's mirrors to reclaim the final Light Realm shard!"));
         
         story.add(new StorySegment(6,
-            "AREA 2 - LEVEL 6: Dark Gate",
-            "You've entered the Shadow Realm - a land of eternal darkness!\nThe air is thick with evil magic.\nThe Shadow Lord's fortress is somewhere ahead. Be brave!"));
+            "AREA 2 - LEVEL 6: Umbral Gate",
+            "You descend through the portal into the Shadow Realm.\nThe air crackles with void storms and inverted constellations.\nActivate the beacon pylons before the darkness seals your escape route!"));
         
         story.add(new StorySegment(7,
-            "AREA 2 - LEVEL 7: Haunted Mines",
-            "You descend into the abandoned mines haunted by restless spirits.\nStrange sounds echo through the dark tunnels.\nKeep moving forward - there's no turning back now!"));
+            "AREA 2 - LEVEL 7: Obsidian Railworks",
+            "Abandoned sky-trains grind along broken tracks over a bottomless abyss.\nSpectral engineers hurl charged bolts to knock you off balance.\nHijack the rail switches to keep the platforms moving in your favor!"));
         
         story.add(new StorySegment(8,
-            "AREA 2 - LEVEL 8: Lava Caverns",
-            "The heat is unbearable! Pools of molten lava bubble below.\nOne misstep means certain doom!\nNavigate carefully through this infernal landscape!"));
+            "AREA 2 - LEVEL 8: Emberforge Depths",
+            "Molten forges spit sparks that paint the cavern walls crimson.\nShadow golems rise from the slag whenever the alarms howl.\nDance between heat vents and send the forge cores into overload!"));
         
         story.add(new StorySegment(9,
-            "AREA 2 - LEVEL 9: Sky Fortress",
-            "You've reached the Shadow Lord's floating fortress in the sky!\nHis most powerful minions guard these heights.\nThis is it - the final battle is just ahead!"));
+            "AREA 2 - LEVEL 9: Voidborne Citadel",
+            "Suspended fortresses drift above an endless aurora storm.\nElite phantoms guard prism conduits that feed the Shadow Lord's throne.\nSever every conduit to expose his sanctuary!"));
         
         story.add(new StorySegment(10,
-            "AREA 2 - LEVEL 10 [BOSS]: Final Confrontation",
-            "The Shadow Lord reveals his true form!\nSurvive his relentless attacks and strike back whenever you can.\nOnly by defeating this boss will the Crystal of Light be restored!"));
+            "AREA 2 - LEVEL 10 [BOSS]: Eclipse Throne",
+            "The Shadow Lord manifests amid collapsing constellations!\nHe bends gravity, launches eclipse beams, and cloaks the arena in pitch black.\nStrike when the prism shards flare—only then can you reboot the Prism Core!"));
         
         story.add(new StorySegment(11,
             "VICTORY!",
-            "Congratulations, Hero! You have defeated the Shadow Lord!\nThe Crystal of Light has been restored to the kingdom.\nPeace has returned to both the Light and Shadow Realms.\nYou are a true champion! Thank you for playing!"));
+            "Brilliant work, Runner! The Prism Core is whole again and both realms are back in balance.\nAurora currents sweep across Astra Nova while the Shadow Realm calms to a quiet glow.\nEnjoy the neon skyline you saved—and thank you for keeping the light alive!"));
     }
     
     public StorySegment getStoryForLevel(int level) {

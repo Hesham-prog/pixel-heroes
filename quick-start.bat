@@ -1,6 +1,6 @@
 @echo off
 echo ========================================
-echo Super Adventure Hero - Quick Start
+echo Pixel Heroes - Quick Start
 echo ========================================
 echo.
 
@@ -17,7 +17,7 @@ echo Step 1: Creating output directory...
 if not exist "out" mkdir out
 
 echo Step 2: Compiling Java files...
-javac --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics -d out src\main\java\com\game\mario\*.java
+javac --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics,javafx.media -d out src\main\java\com\game\mario\*.java
 
 if %ERRORLEVEL% NEQ 0 (
     echo.
@@ -31,7 +31,7 @@ echo Step 3: Starting game...
 echo ========================================
 echo.
 
-java --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics -cp out com.game.mario.Main
+java --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics,javafx.media -cp out com.game.mario.Main
 
 echo.
 echo ========================================

@@ -1,6 +1,6 @@
 @echo off
 echo ===================================
-echo Building Super Adventure Hero Game
+echo Building Pixel Heroes Game
 echo ===================================
 
 set JAVAFX_PATH=C:\javafx-sdk-21.0.9\lib
@@ -24,7 +24,7 @@ echo Step 1: Creating output directory...
 if not exist "out" mkdir out
 
 echo Step 2: Compiling Java files...
-javac --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics -cp "%MYSQL_JAR%" -d out src\main\java\com\game\mario\*.java
+javac --module-path "%JAVAFX_PATH%" --add-modules javafx.controls,javafx.graphics,javafx.media -cp "%MYSQL_JAR%" -d out src\main\java\com\game\mario\*.java
 
 if %ERRORLEVEL% NEQ 0 (
     echo.

@@ -18,6 +18,7 @@ import java.util.Optional;
 
 public class MainMenuUI {
     private final Stage stage;
+    private final AudioManager audioManager = AudioManager.getInstance();
     private StackPane activeOverlayRoot;
     private static final int WIDTH = 1200;
     private static final int HEIGHT = 700;
@@ -37,6 +38,11 @@ public class MainMenuUI {
 
     public MainMenuUI(Stage stage) {
         this.stage = stage;
+        ensureMenuMusic();
+    }
+
+    private void ensureMenuMusic() {
+        audioManager.playMenuMusic();
     }
 
     private void applyBackgroundImage(Region root) {
@@ -53,6 +59,7 @@ public class MainMenuUI {
     }
 
     public Scene createWelcomeScreen() {
+        ensureMenuMusic();
         VBox root = new VBox(22);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(50));
@@ -83,6 +90,7 @@ public class MainMenuUI {
     }
 
     private void showNewCharacterScreen() {
+        ensureMenuMusic();
         VBox root = new VBox(20);
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(50));
@@ -127,6 +135,7 @@ public class MainMenuUI {
     }
 
     private void showLoadCharacterScreen() {
+        ensureMenuMusic();
         BorderPane root = new BorderPane();
         applyBackgroundImage(root);
         root.setPadding(new Insets(30));
@@ -211,6 +220,7 @@ public class MainMenuUI {
     }
 
     private void showLeaderboardScreen(PlayerData returnTo) {
+        ensureMenuMusic();
         BorderPane root = new BorderPane();
         applyBackgroundImage(root);
         root.setPadding(new Insets(30));
@@ -287,6 +297,7 @@ public class MainMenuUI {
     }
 
     public void showCharacterSelectedMenu(PlayerData playerData) {
+        ensureMenuMusic();
         PlayerData freshData = PlayerData.load(playerData.getUsername());
 
         VBox root = new VBox(15);
@@ -339,6 +350,7 @@ public class MainMenuUI {
             Scene scene = new Scene(shop.getRoot(), WIDTH, HEIGHT);
             stage.setScene(scene);
             scene.getRoot().requestFocus();
+            ensureMenuMusic();
         });
         changeCharBtn.setOnAction(e -> stage.setScene(createWelcomeScreen()));
         leaderboardBtn.setOnAction(e -> showLeaderboardScreen(freshData));

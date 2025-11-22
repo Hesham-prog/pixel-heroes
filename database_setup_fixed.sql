@@ -1,5 +1,5 @@
 -- ===================================
--- Super Adventure Hero - Database Schema (FIXED)
+-- Pixel Heroes - Database Schema (FIXED)
 -- ===================================
 
 CREATE DATABASE IF NOT EXISTS platformer_game;
