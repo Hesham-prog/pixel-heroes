@@ -33,15 +33,14 @@ public class DatabaseManager {
         try {
             if (connection == null || connection.isClosed()) {
                 System.out.println("Attempting to connect to database...");
+                DriverManager.setLoginTimeout(3);
                 connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
                 System.out.println("Database connected successfully!");
             }
         } catch (SQLException e) {
             System.err.println("Failed to connect to database!");
             System.err.println("ERROR: " + e.getMessage());
-            System.err.println("Make sure MySQL is running and database platformer_game exists.");
-            System.err.println("Run this SQL first: CREATE DATABASE IF NOT EXISTS platformer_game;");
-            e.printStackTrace();
+            System.err.println("Game will run in offline mode without database features.");
             connection = null;
         }
     }

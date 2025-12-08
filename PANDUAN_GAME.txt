@@ -90,11 +90,5 @@ Jika nama/format berbeda, sesuaikan path di `AudioManager`.
   - **HUD & Game Over**: HUD koin, level, heart, boss HP; layout game over/victory sudah rapi.
   - **Progress Tracking**: Koin total, high score, level progress tersimpan di DB/file; shop memakai data sama.
 
-6. TIPS BERBAGI DENGAN TEMAN
------------------------------
-- Sertakan seluruh folder proyek (assets, lib, src, out) + `playerdata.sav` jika ingin membawa progres file.
-- Jelaskan cara menjalankan skrip SQL sebelum membuka game agar data awal tersedia.
-- Pastikan teman menyesuaikan credential MySQL sesuai PC mereka.
-- Bila ingin memulai profil baru tanpa DB, hapus/rename `playerdata.sav` sehingga game membuat karakter baru lokal.
 
 Dengan mengikuti panduan lengkap ini, Pixel Heroes akan berjalan normal dan semua fitur (musik, efek, shop, leaderboard, boss battle) bisa dinikmati sepenuhnya.

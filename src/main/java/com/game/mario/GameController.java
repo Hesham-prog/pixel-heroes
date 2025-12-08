@@ -458,7 +458,7 @@ public class GameController {
         Font gameOverFont = GameFonts.bold(80);
         gc.setTextAlign(TextAlignment.CENTER);
         gc.setTextBaseline(VPos.CENTER);
-        VisualEffects.drawGlowText(gc, "GAME OVER", width / 2 - 200, height / 2 - 90,
+        VisualEffects.drawGlowText(gc, "GAME OVER", width / 2, height / 2 - 90,
             gameOverFont, Color.rgb(255, 50, 50), Color.rgb(200, 0, 0, 0.8));
         
         double panelWidth = 640;
@@ -473,10 +473,12 @@ public class GameController {
         gc.setLineWidth(3);
         gc.strokeRoundRect(panelX, panelY, panelWidth, panelHeight, 25, 25);
         
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.setTextBaseline(VPos.CENTER);
         Font promptFont = GameFonts.bold(26);
         double pulse = Math.abs(Math.sin(time * 2));
         VisualEffects.drawGlowText(gc, "Press ENTER or ESC to return to menu",
-            width / 2 - 230, panelY + panelHeight / 2,
+            width / 2, panelY + panelHeight / 2 + 10,
             promptFont, Color.rgb(255, 200, 200), Color.rgb(255, 100, 100, pulse));
         
         gc.setTextAlign(TextAlignment.LEFT);
